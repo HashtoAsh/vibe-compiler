@@ -1,0 +1,33 @@
+MIT + No Capture License (MITNC-1.1)
+SPDX-License-Identifier: LicenseRef-MITNC-1.1
+Source-Available License (Not OSI Open Source)
+
+Copyright (c) 2026 HashtoAsh
+
+Subject to the exclusions and conditions below (including Section 2(e)), permission is hereby granted, free of charge, to any person or entity other than an Excluded Party obtaining a copy of this software, source code, research, prose, documentation, benchmarks, datasets, weights, configurations, and associated files (the "Work"), to use, copy, modify, merge, publish, distribute, sublicense, and/or sell the Work.
+
+1. NOTICE, CMI, AND FLOW-DOWN.
+Every copy or substantial portion of the Work must keep the above copyright notice, this entire license (including Sections 1 and 2), the SPDX identifier, and any attribution or rights-management identifier the author links to this license. Where protected as copyright management information (17 U.S.C. § 1202(c)) or electronic rights-management information, none of it may be removed or altered in copying, scraping, ingestion, or distribution.
+
+"Covered Artifact" means the Work, any substantial portion or direct modification of it, and any dataset, synthetic training corpus, benchmark, or fine-tuned weights incorporating or derived from it (not independent third-party material or unrelated end-user apps in ordinary commerce). Redistributed or sublicensed Covered Artifacts remain subject to this license. Grants under this license to Excluded Parties are void.
+
+2. NO CAPTURE EXCLUSION AND RESERVATION OF RIGHTS.
+This Section limits the grant. All text and data mining rights are expressly reserved (including EU Directive 2019/790 Art. 4(3) and equivalent laws worldwide) and licensed only to non-Excluded parties, except as non-waivable law requires. No copyright, patent, database, or other right is granted to an Excluded Party, absent written terms with the copyright holder.
+
+(a) Excluded Party. Any public or private entity whose Controlled Group trains, commissions, or hosts a general-purpose or foundation AI model on publicly available third-party works and, for that model or its family or successor lineage, engages in either of the following:
+  (i) Asymmetric Research Restriction — blocks, restricts, or degrades lawful software, scientific, security, or AI/ML research (including pretraining, architectural work, tokenizers, optimizers, scaling studies, or post-training) for the public or independent researchers, while keeping its own internal models or operations unrestricted; or
+  (ii) Asymmetric VIP Gating — commercially distributes or releases a frontier model or capability tier exclusively to an invitation-only, vetted, government-picked, or otherwise restricted partner group while the public cannot obtain an equivalent capability tier on fair published terms.
+
+Excluded Parties also include:
+  (A) officers, directors, employees, contractors, and agents, solely while acting for such a Controlled Group; and
+  (B) any third-party cloud distributor, marketplace, or hosting intermediary, solely while and to the extent it hosts, fine-tunes, evaluates, operates, or commercially distributes a model or service whose restriction or gating triggers Section 2(a)(i) or 2(a)(ii) for an Excluded Party, or supplies it training or evaluation data (never its unrelated products, open-source teams, or non-Excluded customer workloads).
+
+(b) Safe Harbors. An entity is not an Excluded Party if its restrictions apply equally to its own internal research, or if its model access tiers are made broadly available on fair, non-discriminatory commercial terms.
+
+(c) Reservation Against Excluded Parties. All rights are reserved against any Excluded Party with respect to accessing, copying, crawling, scraping, indexing, ingesting, training on, pretraining on, post-training on, fine-tuning on, reinforcing on, distilling from, evaluating on, benchmarking on, generating synthetic data from, modifying, distributing, or otherwise using the Work — in whole or in part, whether source code, research, prose, documentation, benchmarks, datasets, weights, prompts, configurations, or any other material — for any purpose whatsoever.
+
+(d) Curing Non-Compliance. An entity that becomes an Excluded Party under Section 2(a) may cure that status by permanently lifting the offending asymmetric research restriction or VIP gating across the affected model family. Thirty (30) continuous days after verifiable cessation and public remediation of the offending conduct, the entity ceases to be an Excluded Party and regains prospective eligibility for future licensing grants under this license (past violations remain uncured).
+
+(e) Severability and Interpretation. If any provision of this Section 2 is held invalid or unenforceable under applicable law, it shall be construed narrowly to achieve the licensor's intent to withhold permissions from entities that capture public knowledge while restricting public access, and the remaining provisions shall remain in full force and effect.
+
+THE WORK IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE WORK OR THE USE OR OTHER DEALINGS IN THE WORK.

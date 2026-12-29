@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>言译 / VIBE X-RAY · 口喷到 Agent 精密指令台</title>
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <!-- Layer 1: 52px 精密顶栏 -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="topbar-left">
+        <div class="brand">
+          <img src="./favicon.svg" alt="言译图标" class="brand-icon" width="24" height="24" />
+          <h1 class="brand-title">言译 <span class="brand-sub">VIBE X-RAY</span></h1>
+        </div>
+        <span id="runtimeBadge" class="runtime-pill" aria-live="polite">
+          <span class="led-dot" aria-hidden="true"></span>
+          <span id="runtimeText">检测运行态</span>
+        </span>
+      </div>
+
+      <div class="topbar-center">
+        <div id="modeSegmented" class="mode-capsule" role="radiogroup" aria-label="编译模式选择">
+          <!-- 由 app.js 安全 DOM 渲染 -->
+        </div>
+      </div>
+
+      <div class="topbar-right">
+        <div id="topbarTapes" class="tape-micro-group" aria-label="快捷录音带示例">
+          <!-- 由 app.js 安全 DOM 渲染 -->
+        </div>
+        <button id="vibeOptometristBtn" type="button" class="hw-btn hw-btn-subtle" title="打开视觉验光仪（也可访问 ?vibe=1 或按 Alt+Shift+V）">调视觉</button>
+        <button id="themeToggle" type="button" class="hw-btn" aria-label="切换博朗暖白与钨丝哑光主题">博朗暖白</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="workspace">
+    <!-- Layer 2: 中央舞台 · 活体 X 光解剖画布 + 机械冲突拍板条 + 碎片连发输入条 -->
+    <section class="xray-stage" aria-label="活体 X 光解剖舞台">
+      <div class="stage-bar">
+        <div class="stage-bar-left">
+          <span class="stage-kicker">X-RAY LIVE STAGE</span>
+          <span id="xrayStats" class="stage-stats mono-num">等待装入语音或口喷碎片</span>
+        </div>
+
+        <div class="canvas-legend" aria-label="解剖色标图例">
+          <span class="legend-item"><i class="lg-dot lg-filler"></i>口水</span>
+          <span class="legend-item"><i class="lg-dot lg-reversal"></i>撤回</span>
+          <span class="legend-item"><i class="lg-dot lg-feel"></i>旋钮</span>
+          <span class="legend-item"><i class="lg-dot lg-conflict"></i>冲突</span>
+          <span class="legend-item"><i class="lg-dot lg-constraint"></i>禁改</span>
+          <span class="legend-item"><i class="lg-dot lg-red"></i>高危</span>
+          <span class="legend-item"><i class="lg-dot lg-anchor"></i>锚点</span>
+        </div>
+
+        <div class="stage-bar-right">
+          <button id="editToggleBtn" type="button" class="hw-btn hw-btn-xs">编辑原文</button>
+          <span id="charCounter" class="char-counter mono-num">0 / 8000</span>
+        </div>
+      </div>
+
+      <div class="stage-viewport">
+        <!-- 空态：高品味排版 + 3 张 XQC 翻车录音带 -->
+        <div id="xrayEmptyState" class="xray-empty">
+          <div class="empty-head">
+            <span class="empty-serial mono-num">UNIT 01 · DETERMINISTIC COMPILER</span>
+            <h2 class="empty-title">把口喷倒进来，原地 X 光解剖</h2>
+            <p class="empty-desc">
+              点感觉词切 4 档工程旋钮 · 点红删撤回一键复活 · 内联机械键拍板冲突 · 零联网秒出高熵指令
+            </p>
+          </div>
+          <div id="emptyTapeGrid" class="tape-grid" aria-label="翻车录音带示例">
+            <!-- 由 app.js 安全 DOM 渲染 3 张 TAPE 卡片 -->
+          </div>
+        </div>
+
+        <!-- 活体 X 光画布态 -->
+        <div
+          id="xrayCanvas"
+          class="xray-canvas hidden"
+          role="region"
+          aria-label="X 光解剖画布（双击空白或普通文字可编辑原文）"
+          title="双击空白或普通文字可进入原文编辑"
+        ></div>
+
+        <!-- 原文编辑态（始终挂载 DOM，随时支持编辑与 Ctrl+Enter / Esc） -->
+        <div id="rawEditorWrap" class="raw-editor-wrap hidden">
+          <label for="rawInput" class="sr-only">编辑原始口喷或语音转文字内容</label>
+          <textarea
+            id="rawInput"
+            class="raw-textarea"
+            rows="6"
+            placeholder="在这里直接粘贴或精修整段口喷内容……"
+            spellcheck="false"
+          ></textarea>
+          <div class="raw-editor-foot">
+            <span class="shortcut-hint">Ctrl+Enter 编译并解剖 · Esc 回到 X 光画布</span>
+            <div class="raw-editor-actions">
+              <button id="rawCancelBtn" type="button" class="hw-btn hw-btn-xs">返回画布</button>
+              <button id="rawCompileBtn" type="button" class="hw-btn hw-btn-xs hw-btn-accent">完成解剖</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 内联机械冲突拍板条 -->
+      <div id="conflictBench" class="conflict-bench hidden" aria-label="内联冲突拍板条">
+        <div class="bench-head">
+          <span class="bench-kicker">CONFLICT BENCH · 机械互斥拍板</span>
+          <span id="conflictCountBadge" class="bench-badge mono-num">0 待拍板</span>
+        </div>
+        <div id="conflictBenchList" class="bench-list">
+          <!-- 由 app.js 安全 DOM 渲染每组冲突 -->
+        </div>
+      </div>
+
+      <!-- 底部 Raycast / 微信式碎片连发输入条 -->
+      <div class="burst-bar">
+        <label for="burstInput" class="sr-only">输入或语音听写下一句口喷碎片</label>
+        <textarea
+          id="burstInput"
+          class="burst-input"
+          rows="1"
+          placeholder="连发下一句口喷碎片（Enter 喷入并实时解剖，Shift+Enter 换行，支持多行粘贴）…"
+          spellcheck="false"
+        ></textarea>
+        <div class="burst-actions">
+          <button id="voiceBtn" type="button" class="hw-btn hw-btn-icon hidden" aria-pressed="false" title="浏览器原生语音听写">
+            <span class="voice-dot" aria-hidden="true"></span>
+            <span id="voiceBtnText">语音</span>
+          </button>
+          <button id="burstSendBtn" type="button" class="hw-btn hw-btn-accent">喷入 ↵</button>
+          <button id="clearBtn" type="button" class="hw-btn hw-btn-subtle">清空</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Layer 3: 中段双拼控制台（左 62% 分拣托盘 / 右 38% OP-1 三通道混音台） -->
+    <div class="console-split">
+      <!-- 左：3 列均分分拣托盘 -->
+      <section class="sorter-deck" aria-label="结构分拣托盘">
+        <article class="tray-col">
+          <header class="tray-head">
+            <h2 class="tray-title">🎯 净主目标 &amp; 锚点</h2>
+            <span id="goalsCount" class="tray-count mono-num">0</span>
+          </header>
+          <div id="trayGoals" class="tray-body">
+            <p class="tray-empty">装入录音带或喷入需求后，自动提炼净主目标与代码锚点</p>
+          </div>
+        </article>
+
+        <article class="tray-col">
+          <header class="tray-head">
+            <h2 class="tray-title">🎛️ 工程旋钮</h2>
+            <span id="knobsCount" class="tray-count mono-num">0</span>
+          </header>
+          <div id="trayKnobs" class="tray-body">
+            <p class="tray-empty">识别主观体感词并转为可调参数，支持 4 档双向微调</p>
+          </div>
+        </article>
+
+        <article class="tray-col">
+          <header class="tray-head">
+            <h2 class="tray-title">🔒 禁改 &amp; 划掉</h2>
+            <span id="boundariesCount" class="tray-count mono-num">0</span>
+          </header>
+          <div id="trayBoundaries" class="tray-body">
+            <p class="tray-empty">锁定禁改范围、硬性约束，撤回项可点此或画布一键复活</p>
+          </div>
+        </article>
+      </section>
+
+      <!-- 右：OP-1 三通道铝合金混音台 -->
+      <aside class="op1-mixer" aria-label="OP-1 控制混音台">
+        <!-- CH1: 自治度三档推子 -->
+        <div class="mixer-ch">
+          <div class="ch-head">
+            <span class="ch-tag mono-num">CH1</span>
+            <span class="ch-title">自治度推子</span>
+            <span id="autonomyStateLabel" class="ch-value mono-num">BALANCED</span>
+          </div>
+          <div id="autonomySegmented" class="fader-track" role="radiogroup" aria-label="Agent 自治度选择">
+            <button type="button" class="fader-key" role="radio" aria-checked="false" data-autonomy="plan">先给方案</button>
+            <button type="button" class="fader-key active" role="radio" aria-checked="true" data-autonomy="balanced">3行接球干</button>
+            <button type="button" class="fader-key" role="radio" aria-checked="false" data-autonomy="ship">极速出切片</button>
+          </div>
+        </div>
+
+        <!-- CH2: 输出体裁物理键 -->
+        <div class="mixer-ch">
+          <div class="ch-head">
+            <span class="ch-tag mono-num">CH2</span>
+            <span class="ch-title">输出体裁</span>
+            <span id="vibeLineBadge" class="ch-value mono-num">0/10 行</span>
+          </div>
+          <div id="formatSegmented" class="keycap-row" role="tablist" aria-label="输出体裁切换">
+            <button type="button" class="tab-btn active" role="tab" aria-selected="true" data-tab="direct">直接开干</button>
+            <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="antigrill">反审讯</button>
+            <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="vibeMd">VIBE.md</button>
+          </div>
+        </div>
+
+        <!-- CH3: 5 格硬件 LED 信息完整度灯 & 横向内联补全芯片 -->
+        <div class="mixer-ch mixer-ch-clarity">
+          <div class="ch-head">
+            <span class="ch-tag mono-num">CH3</span>
+            <span class="ch-title">信息完整度</span>
+            <span class="score-readout mono-num"><strong id="scoreValue">--</strong><span>/100</span></span>
+          </div>
+
+          <div id="ledMeter" class="led-meter" aria-label="5 维信息完整度 LED 仪表">
+            <!-- 由 app.js 安全 DOM 渲染 5 格硬件 LED -->
+          </div>
+
+          <p id="projectedHint" class="projected-hint">装入示例或输入需求，实时计算 5 维完整度与补全增益</p>
+
+          <div id="missingChipsWrap" class="missing-chips-wrap hidden">
+            <div id="missingChips" class="missing-chips" aria-label="快捷补全芯片">
+              <!-- 由 app.js 安全 DOM 渲染横向内联 + 补全芯片 -->
+            </div>
+          </div>
+        </div>
+
+        <p class="honest-note">
+          纯本地确定性规则引擎 · 零联网零大模型 · 分数衡量结构完备度，不可逆高危命令请务必人工复核。
+        </p>
+      </aside>
+    </div>
+
+    <!-- Layer 4: 底部精密指令输出舱 -->
+    <section class="command-dock" aria-label="精密指令输出舱">
+      <div id="redLaneBanner" class="red-lane-banner hidden" role="alert">
+        <!-- 高危 45° 警示横幅由 app.js 安全渲染 -->
+      </div>
+
+      <div class="dock-header">
+        <div class="dock-meta">
+          <span class="dock-kicker mono-num">OUTPUT DOCK</span>
+          <span id="dockFormatLabel" class="dock-pill">直接开干</span>
+          <span id="dockAutonomyLabel" class="dock-pill">3行接球干</span>
+          <span id="resolvedModeBadge" class="dock-pill">待识别</span>
+          <span id="outputStats" class="dock-stats mono-num">0 行 · 0 字</span>
+        </div>
+
+        <div class="dock-actions">
+          <button id="rationaleToggleBtn" type="button" class="hw-btn hw-btn-subtle" aria-expanded="false" aria-controls="rationaleDrawer">
+            解剖溯源 (0)
+          </button>
+          <button id="copyBtn" type="button" class="hw-btn hw-btn-primary">
+            <span>复制给 Agent</span>
+            <kbd class="kbd-hint mono-num">Ctrl+Shift+C</kbd>
+          </button>
+        </div>
+      </div>
+
+      <div class="dock-body">
+        <pre id="outputPreview" class="output-pre" aria-live="polite">点击上方任意「XQC 翻车录音带」，或在输入条敲入你的随口想法，立即原地 X 光解剖并生成高熵 Agent 指令。</pre>
+      </div>
+
+      <div id="rationaleDrawer" class="rationale-drawer hidden" aria-label="编译解剖溯源日志">
+        <div class="rationale-head">
+          <span class="mono-num">TRACE LOG · 规则引擎决策链路</span>
+        </div>
+        <ol id="rationaleList" class="rationale-list">
+          <!-- 由 app.js 安全 DOM 渲染 -->
+        </ol>
+      </div>
+    </section>
+  </main>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="../engine/compiler.js"></script>
+  <script src="./app.js"></script>
+  <script src="./vibe-boot.js"></script>
+</body>
+</html>

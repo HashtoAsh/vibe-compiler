@@ -1,0 +1,11 @@
+* text=auto eol=lf
+
+# Windows 批处理脚本必须保持 CRLF，否则 cmd.exe 解析中文 UTF-8 会行偏移报错
+*.bat text eol=crlf
+*.cmd text eol=crlf
+
+# 二进制与图片不做换行转换
+*.png binary
+*.jpg binary
+*.ico binary
+*.woff2 binary
